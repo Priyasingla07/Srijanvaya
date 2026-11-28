@@ -1,0 +1,4 @@
+import { useParams,Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { sampleProducts } from '../data/products';
+export default function Product(){const {id}=useParams();const p=sampleProducts.find(x=>x._id===id);const {add}=useCart();if(!p)return <main className="container page"><h1>Product coming soon ♡</h1><Link to="/shop">Back to shop</Link></main>;return <main className="container page product-detail"><img src={p.image} alt={p.name}/><div><span className="eyebrow">{p.category}</span><h1>{p.name}</h1><h2 className="price">₹{p.price.toLocaleString('en-IN')}</h2><p>{p.description}</p><p className="muted">Handmade pieces may have tiny variations — that's part of their charm.</p><button className="btn btn-dark" onClick={()=>add(p)}>Add to bag ♡</button><p className="muted">Need a different colour or size? <Link to="/contact">Ask about customisation</Link>.</p></div></main>}
